@@ -1,0 +1,67 @@
+use_gpu: True
+seed: 2020
+state: INFO
+reproducibility: True
+checkpoint_dir: 'saved'
+show_progress: True
+save_dataloaders: True
+log_root: "./log/"
+
+#* dataset
+data_path: "./dataset/"
+load_col:
+    inter: [user_id, item_id, rating, timestamp]
+field_separator: "\t" 
+seq_separator: " "
+USER_ID_FIELD: user_id
+ITEM_ID_FIELD: item_id
+RATING_FIELD: rating
+TIME_FIELD: timestamp
+
+
+NEG_PREFIX: neg_ 
+LABEL_FIELD: label 
+ITEM_LIST_LENGTH_FIELD: item_length
+LIST_SUFFIX: _list 
+MAX_ITEM_LIST_LENGTH: 50 
+POSITION_FIELD: position_id 
+
+#max_user_inter_num: 100
+min_user_inter_num: 5
+#max_item_inter_num: 100
+min_item_inter_num: 5
+
+user_inter_num_interval: '[5,inf)' 
+item_inter_num_interval: '[5,inf)'
+
+#* training settings
+epochs: 50
+train_batch_size: 256
+learner: adam
+learning_rate: 0.001
+eval_step: 1
+stopping_step: 10
+log_interval: 10
+fast_sample_eval: 1
+
+#* evalution settings
+metrics: ["Hit","NDCG","Recall","GAUC","MRR","Precision", "MAP"]
+topk: [5, 10, 20]
+valid_metric: NDCG@10
+eval_batch_size: 1024
+weight_decay: 0
+eval_args:
+  split: { 'LS': 'valid_and_test' }
+  group_by: user
+  order: TO
+  mode: full
+repeatable: True
+loss_decimal_place: 4
+metric_decimal_place: 4
+
+repeatable: True
+loss_decimal_place: 4
+metric_decimal_place: 4
+
+
+
